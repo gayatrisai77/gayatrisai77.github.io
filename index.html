@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}</style>
+<title>Rangoju Gayatri Sai</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Personal portfolio website of Rangoju Gayatri Sai with About, Achievements, Projects, Blog and Resume/CV sections. Visitors read it; the owner adds and edits posts on the page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,750&family=Figtree:wght@400;600&display=swap">
+<style id="css">
+/* Layout: big name header, section tabs, one reading column */
+:root{--bg:#f5f7fb;--card:#fff;--fg:#171a3a;--muted:#5a5f7d;--line:#d9ddea;--accent:#3d3bd1;--on:#fff;--mark:#c8f25a;--danger:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10122a;--card:#191c3b;--fg:#eceefb;--muted:#a7abca;--line:#31355c;--accent:#a3a2ff;--on:#14153a;--mark:#4c6212;--danger:#ff9b93;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10122a;--card:#191c3b;--fg:#eceefb;--muted:#a7abca;--line:#31355c;--accent:#a3a2ff;--on:#14153a;--mark:#4c6212;--danger:#ff9b93;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 Figtree,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(2.4rem,9vw,4.2rem);font-weight:750;letter-spacing:-.02em}
+h2{font-size:1.6rem}h3{font-size:1.15rem}
+header{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+header>div{flex:1 1 280px;min-width:0}
+.photo{width:120px;height:120px;border-radius:50%;object-fit:cover}
+.tag{display:inline;background:var(--mark);padding:2px 6px;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin:32px 0 24px;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);padding:8px 12px}
+nav button[aria-current="page"]{color:var(--fg);border-bottom-color:var(--accent)}
+button{font:600 .95rem Figtree,system-ui,sans-serif;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 14px}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button.danger{color:var(--danger)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.head,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.row{justify-content:flex-start;margin-top:12px}
+article{padding:20px 0;border-bottom:1px solid var(--line)}
+.meta{color:var(--muted);font-size:.9rem}
+p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;max-width:65ch}
+a{color:var(--accent);font-weight:600}
+form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+input,textarea{font:400 1rem Figtree,system-ui,sans-serif;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px;width:100%;box-sizing:border-box}
+#status{margin:12px 0;font-weight:600}
+</style>
+</head><body>
+<main class="wrap" id="app"></main>
+<script>
+(()=>{
+let D;
+const app=document.getElementById('app');
+const TABS=[['about','About'],['achievements','Achievements'],['projects','Projects'],['blog','Blog'],['resume','Resume / CV']];
+const ITEM={achievements:'achievement',projects:'project',blog:'blog post'};
+const KEY='draft';
+let art=null,editor=false,form=null,msg='',busy=false;
+let tab=TABS.some(t=>'#'+t[0]===location.hash)?location.hash.slice(1):'about';
+const store={get(){try{return JSON.parse(sessionStorage.getItem(KEY))}catch(e){return null}},set(v){try{v?sessionStorage.setItem(KEY,JSON.stringify(v)):sessionStorage.removeItem(KEY)}catch(e){}}};
+
+function el(tag,props,...kids){const n=document.createElement(tag);Object.assign(n,props||{});n.append(...kids.filter(Boolean));return n}
+const btn=(label,fn,cls)=>el('button',{type:'button',textContent:label,className:cls||'',onclick:fn,disabled:busy});
+const link=(url,label)=>/^(https:\/\/|[\w-]+\.pdf$)/i.test(url||'')?el('a',{href:url,textContent:label,target:'_blank',rel:'noopener'}):null;
+const text=s=>s?el('p',{textContent:s}):null;
+
+function list(kind){
+  const items=D[kind];
+  if(!items.length)return el('p',{className:'meta',textContent:'Nothing posted yet. Check back soon.'});
+  return el('div',{},...items.map((it,i)=>{
+    let row=null;
+    if(editor){
+      let armed=false;
+      const del=btn('Delete',()=>{if(!armed){armed=true;del.textContent='Press again to delete';return}form=null;store.set(null);save(n=>n[kind].splice(i,1))},'danger');
+      row=el('div',{className:'row'},btn('Edit',()=>open(kind,i)),del);
+    }
+    return el('article',{},el('h3',{textContent:it.title}),it.date?el('div',{className:'meta',textContent:it.date}):null,text(it.body),it.link?el('p',{},link(it.link,'Open link')||''):null,row);
+  }));
+}
+
+function render(){
+  const head=el('header',{},/^[\w-]+\.(jpe?g|png|webp)$/i.test(D.photo)?el('img',{className:'photo',src:D.photo,alt:D.name}):null,
+    el('div',{},el('h1',{textContent:D.name}),el('p',{},el('span',{className:'tag',textContent:D.tagline}))));
+  const nav=el('nav',{},...TABS.map(([id,label])=>{const b=btn(label,()=>{tab=id;form=null;msg='';store.set(null);try{history.replaceState(null,'','#'+id)}catch(e){}render()});b.setAttribute('aria-current',id===tab?'page':'false');return b}));
+  const title=TABS.find(t=>t[0]===tab)[1];
+  let action=null,body;
+  if(tab==='about'){
+    if(editor)action=btn('Edit profile',()=>open('profile'),'main');
+    body=el('div',{},text(D.about),D.email?el('p',{textContent:'Email: '+D.email}):null,el('div',{className:'row'},link(D.github,'GitHub'),link(D.linkedin,'LinkedIn')));
+  }else if(tab==='resume'){
+    if(editor)action=btn('Edit resume',()=>open('resume'),'main');
+    const r=D.resume;
+    body=el('div',{},...[['Education',r.education],['Experience',r.experience],['Skills',r.skills]].filter(x=>x[1]).map(([h,t])=>el('article',{},el('h3',{textContent:h}),text(t))),r.link?el('p',{},link(r.link,'View my full CV')||''):null);
+  }else{
+    if(editor)action=btn('Add '+ITEM[tab],()=>open(tab,-1),'main');
+    body=list(tab);
+  }
+  app.replaceChildren(head,nav,el('div',{className:'head'},el('h2',{textContent:title}),action),el('div',{id:'status',textContent:msg,role:'status'}),form?formView():'',body);
+}
+
+fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{app.textContent='Could not load content.json. Check it for a missing comma or quote.'});
+})();
+</script>
+</body></html>

@@ -1,0 +1,49 @@
+{
+  "name": "Rangoju Gayatri Sai",
+  "tagline": "Computer Science and Engineering student",
+  "photo": "",
+  "about": "I'm a Computer Science and Engineering student in India. I work on machine learning research and systems projects, and I take part in hackathons.\n\nMy interests include computational biology, computer vision, and systems and networking.",
+  "email": "",
+  "github": "",
+  "linkedin": "",
+  "achievements": [],
+  "projects": [
+    {
+      "title": "hERG cardiotoxicity prediction",
+      "date": "",
+      "body": "A prediction pipeline for a drug discovery challenge.",
+      "link": ""
+    },
+    {
+      "title": "Protein mutation stability prediction",
+      "date": "",
+      "body": "Predicting how mutations affect protein stability using TorchDrug (GearNet).",
+      "link": ""
+    },
+    {
+      "title": "Retinal prosthetic stimulation optimization",
+      "date": "",
+      "body": "Optimizing stimulation with a surrogate U-Net and pulse2percept.",
+      "link": ""
+    },
+    {
+      "title": "Cantilever beam damage detection",
+      "date": "",
+      "body": "Classifying damage, its location and severity from vibration recordings.",
+      "link": ""
+    },
+    {
+      "title": "Btrfs recovery toolkit",
+      "date": "",
+      "body": "A Python toolkit for recovering deleted data from raw disk images.",
+      "link": ""
+    }
+  ],
+  "blog": [],
+  "resume": {
+    "education": "B.Tech student, Computer Science and Engineering",
+    "experience": "",
+    "skills": "Python, machine learning, computer vision, computational biology, systems and networking",
+    "link": ""
+  }
+}
