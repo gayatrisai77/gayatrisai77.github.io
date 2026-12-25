@@ -9,9 +9,6 @@
   "achievements": [],
   "projects": [
     {
-      
-    },
-    {
       "title": "Protein mutation stability prediction",
       "date": "",
       "body": "Predicting how mutations affect protein stability using TorchDrug (GearNet).",
@@ -40,7 +37,7 @@
   "resume": {
     "education": "B.Tech student, Computer Science and Engineering",
     "experience": "",
-    "skills": "Python, machine learning, computer vision, computational biology, systems and networking",
+    "skills": "   ",
     "link": ""
   }
 }
