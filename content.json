@@ -9,10 +9,7 @@
   "achievements": [],
   "projects": [
     {
-      "title": "hERG cardiotoxicity prediction",
-      "date": "",
-      "body": "A prediction pipeline for a drug discovery challenge.",
-      "link": ""
+      
     },
     {
       "title": "Protein mutation stability prediction",
